@@ -86,7 +86,8 @@ def mtsc(run: pd.DataFrame, critical_min: float, burn: int):
 def one_run(batch: str, csv: Path) -> dict:
     rid = csv.stem
     meta = json.loads(csv.with_suffix(".json").read_text())
-    run = pd.read_csv(csv, usecols=["timestep", "resource_stock", "gdp_raw", "gini_coefficient", "gini_raw"])
+    run = pd.read_csv(csv, usecols=["timestep", "resource_stock", "gdp_raw", "gini_coefficient", "gini_raw",
+                                    "hdi_proxy", "gdp_equivalent"])
     w = pd.read_csv(csv.with_name(f"{rid}_wealth.csv"))
     scope = w[w.in_indicator_scope == True]  # noqa: E712
     thr = THRESHOLD_FRACTION * INITIAL_CASH
@@ -119,6 +120,10 @@ def one_run(batch: str, csv: Path) -> dict:
         "gini_final": float(run.gini_coefficient.iloc[-1]),
         "gini_last_record_scope": gini(lw_scope.wealth),
         "gini_last_record_all_slots": gini(lw.wealth),
+        "gini_last_record_ex_trader": gini(lw_scope[lw_scope.agent_type != "trader"].wealth),
+        "hdi_final": float(run.hdi_proxy.dropna().iloc[-1]) if run.hdi_proxy.notna().any() else np.nan,
+        "gdp_final": float(run.gdp_equivalent.iloc[-1]),
+        "stock_final": float(run.resource_stock.iloc[-1]),
         "trader_share_at_zero_final": float((lw_scope[lw_scope.agent_type == "trader"].wealth <= 0.01).mean())
         if (lw_scope.agent_type == "trader").any() else np.nan,
     }
@@ -174,6 +179,13 @@ def rank_biserial(x, y):
     u = stats.mannwhitneyu(x, y, alternative="two-sided")
     r = 2 * u.statistic / (len(x) * len(y)) - 1   # equals Cliff's delta
     return float(r), float(u.pvalue)
+
+
+def wilson(k, n):
+    z = 1.959964; p = k / n
+    c = (p + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return max(0.0, c - h), min(1.0, c + h)
 
 
 def holm(p):
@@ -321,6 +333,50 @@ def main():
                      "trader_share_at_zero_final_mean": float(d.trader_share_at_zero_final.mean())})
     op = pd.DataFrame(rows); op.to_csv(out / "onset_persistence.csv", index=False)
     N["onset_persistence"] = op.to_dict("records")
+
+    # 8b. Other final-step contrasts (frequency control and scope without Traders)
+    rows = []
+    for metric in ("hdi_final", "gdp_final", "stock_final", "gini_last_record_ex_trader"):
+        for x, y in [("H:G2", "A:G2"), ("A:G2", "A:G3"), ("H:G2", "A:G3"), ("A:G2", "C:G1"), ("A:G3", "C:G1"), ("A:G1", "C:G1")]:
+            gx = df[df.group == x][metric].dropna(); gy = df[df.group == y][metric].dropna()
+            diff, lo, hi, p = welch(gx, gy)
+            rows.append({"metric": metric, "contrast": f"{x} minus {y}", "mean_x": gx.mean(), "mean_y": gy.mean(),
+                         "difference": diff, "ci95_low": lo, "ci95_high": hi, "welch_p": p})
+    # final Gini, unmatched vs matched G1
+    gx = df[df.group == "A:G1"].gini_final; gy = df[df.group == "C:G1"].gini_final
+    d_, l_, h_, p_ = welch(gx, gy)
+    rows.append({"metric": "gini_final", "contrast": "A:G1 minus C:G1", "mean_x": gx.mean(), "mean_y": gy.mean(),
+                 "difference": d_, "ci95_low": l_, "ci95_high": h_, "welch_p": p_})
+    oc = pd.DataFrame(rows); oc.to_csv(out / "other_contrasts.csv", index=False)
+    N["other_contrasts"] = oc.to_dict("records")
+    N["group_means"] = df[~df.group.str.startswith("B:")].groupby("group")[
+        ["gini_final", "gini_last_record_ex_trader", "hdi_final", "gdp_final", "stock_final"]].mean().reset_index().to_dict("records")
+
+    # 8c. Proportions with Wilson intervals
+    rows = []
+    for g in groups:
+        d = df[df.group == g]
+        for name, k in (("mtsc_with_burn_in", int(d.mtsc_with_burn_in.notna().sum())),
+                        ("mtsc_without_burn_in", int(d.mtsc_without_burn_in.notna().sum())),
+                        ("subsistence_entered", int(d.ever_in_state.sum())),
+                        ("subsistence_at_last_record", int(d.in_state_at_last_record.sum()))):
+            lo, hi = wilson(k, len(d))
+            rows.append({"group": g, "outcome": name, "count": k, "runs": len(d), "proportion": k / len(d),
+                         "wilson_low": lo, "wilson_high": hi})
+    pr = pd.DataFrame(rows); pr.to_csv(out / "proportions.csv", index=False)
+    N["proportions"] = pr.to_dict("records")
+
+    # 8d. Proportional-hazards check for A:G2 vs C:G1 under the corrected censoring
+    try:
+        from lifelines import CoxPHFitter
+        from lifelines.statistics import proportional_hazard_test
+        d = pd.concat([ref.assign(x=0), df[df.group == "A:G2"].assign(x=1)])
+        cd = pd.DataFrame({"T": obs_time(d, "last_record"), "E": d.ever_in_state.astype(int).values, "x": d.x.values})
+        cph = CoxPHFitter().fit(cd, "T", "E")
+        ph = proportional_hazard_test(cph, cd, time_transform="rank")
+        N["ph_test_A:G2_vs_C:G1"] = {"p": float(ph.p_value[0]), "hazard_ratio": float(cph.hazard_ratios_["x"])}
+    except ImportError:
+        N["ph_test_A:G2_vs_C:G1"] = "lifelines not installed"
 
     # 9. Runs excluded from the outcome-stationarity diagnostic (shorter than 3,000 steps)
     N["stationarity_exclusions"] = {g: int((df[df.group == g].run_length < 3000).sum()) for g in groups}

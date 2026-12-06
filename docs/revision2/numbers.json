@@ -518,6 +518,662 @@
    "trader_share_at_zero_final_mean": 0.7775641025641026
   }
  ],
+ "other_contrasts": [
+  {
+   "metric": "hdi_final",
+   "contrast": "H:G2 minus A:G2",
+   "mean_x": 0.776093567807001,
+   "mean_y": 0.7836061061954233,
+   "difference": -0.007512538388422252,
+   "ci95_low": -0.0266057178837527,
+   "ci95_high": 0.011580641106908197,
+   "welch_p": 0.439036165660839
+  },
+  {
+   "metric": "hdi_final",
+   "contrast": "A:G2 minus A:G3",
+   "mean_x": 0.7836061061954233,
+   "mean_y": 0.7695026673035014,
+   "difference": 0.014103438891921893,
+   "ci95_low": -0.003992531105880822,
+   "ci95_high": 0.03219940888972461,
+   "welch_p": 0.1260181261680783
+  },
+  {
+   "metric": "hdi_final",
+   "contrast": "H:G2 minus A:G3",
+   "mean_x": 0.776093567807001,
+   "mean_y": 0.7695026673035014,
+   "difference": 0.0065909005034996415,
+   "ci95_low": -0.011370177553479355,
+   "ci95_high": 0.024551978560478638,
+   "welch_p": 0.470434269576138
+  },
+  {
+   "metric": "hdi_final",
+   "contrast": "A:G2 minus C:G1",
+   "mean_x": 0.7836061061954233,
+   "mean_y": 0.7497975044202079,
+   "difference": 0.033808601775215386,
+   "ci95_low": 0.012327743046858086,
+   "ci95_high": 0.05528946050357268,
+   "welch_p": 0.0021695579601911
+  },
+  {
+   "metric": "hdi_final",
+   "contrast": "A:G3 minus C:G1",
+   "mean_x": 0.7695026673035014,
+   "mean_y": 0.7497975044202079,
+   "difference": 0.019705162883293492,
+   "ci95_low": -0.0007810542828944125,
+   "ci95_high": 0.0401913800494814,
+   "welch_p": 0.059313333192052176
+  },
+  {
+   "metric": "hdi_final",
+   "contrast": "A:G1 minus C:G1",
+   "mean_x": 0.7688720829753474,
+   "mean_y": 0.7497975044202079,
+   "difference": 0.0190745785551395,
+   "ci95_low": -0.0030300090730294854,
+   "ci95_high": 0.04117916618330848,
+   "welch_p": 0.09044203961435975
+  },
+  {
+   "metric": "gdp_final",
+   "contrast": "H:G2 minus A:G2",
+   "mean_x": 2.3685265205411765,
+   "mean_y": 2.4126419788476676,
+   "difference": -0.04411545830649111,
+   "ci95_low": -0.3020368866341039,
+   "ci95_high": 0.21380597002112167,
+   "welch_p": 0.7364340004939198
+  },
+  {
+   "metric": "gdp_final",
+   "contrast": "A:G2 minus A:G3",
+   "mean_x": 2.4126419788476676,
+   "mean_y": 2.834204307454221,
+   "difference": -0.4215623286065533,
+   "ci95_low": -0.6876420121167798,
+   "ci95_high": -0.1554826450963268,
+   "welch_p": 0.0020284946447900036
+  },
+  {
+   "metric": "gdp_final",
+   "contrast": "H:G2 minus A:G3",
+   "mean_x": 2.3685265205411765,
+   "mean_y": 2.834204307454221,
+   "difference": -0.4656777869130444,
+   "ci95_low": -0.7477667237280821,
+   "ci95_high": -0.1835888500980068,
+   "welch_p": 0.0013118630994956605
+  },
+  {
+   "metric": "gdp_final",
+   "contrast": "A:G2 minus C:G1",
+   "mean_x": 2.4126419788476676,
+   "mean_y": 1.7399600788624299,
+   "difference": 0.6726818999852378,
+   "ci95_low": 0.41768070467443014,
+   "ci95_high": 0.9276830952960453,
+   "welch_p": 4.393726352617402e-07
+  },
+  {
+   "metric": "gdp_final",
+   "contrast": "A:G3 minus C:G1",
+   "mean_x": 2.834204307454221,
+   "mean_y": 1.7399600788624299,
+   "difference": 1.094244228591791,
+   "ci95_low": 0.8148129679394391,
+   "ci95_high": 1.373675489244143,
+   "welch_p": 3.3689927214937036e-13
+  },
+  {
+   "metric": "gdp_final",
+   "contrast": "A:G1 minus C:G1",
+   "mean_x": 1.7391020861927131,
+   "mean_y": 1.7399600788624299,
+   "difference": -0.0008579926697167561,
+   "ci95_low": -0.25435537973338634,
+   "ci95_high": 0.25263939439395283,
+   "welch_p": 0.9946852761310049
+  },
+  {
+   "metric": "stock_final",
+   "contrast": "H:G2 minus A:G2",
+   "mean_x": 7596.48011399601,
+   "mean_y": 7609.285285612469,
+   "difference": -12.80517161645912,
+   "ci95_low": -379.7531970371644,
+   "ci95_high": 354.14285380424616,
+   "welch_p": 0.945250050683459
+  },
+  {
+   "metric": "stock_final",
+   "contrast": "A:G2 minus A:G3",
+   "mean_x": 7609.285285612469,
+   "mean_y": 7637.471366352528,
+   "difference": -28.18608074005897,
+   "ci95_low": -378.56845935356955,
+   "ci95_high": 322.1962978734516,
+   "welch_p": 0.8742125937739884
+  },
+  {
+   "metric": "stock_final",
+   "contrast": "H:G2 minus A:G3",
+   "mean_x": 7596.48011399601,
+   "mean_y": 7637.471366352528,
+   "difference": -40.99125235651809,
+   "ci95_low": -389.0813373322894,
+   "ci95_high": 307.09883261925324,
+   "welch_p": 0.8167413198938256
+  },
+  {
+   "metric": "stock_final",
+   "contrast": "A:G2 minus C:G1",
+   "mean_x": 7609.285285612469,
+   "mean_y": 5307.345706989208,
+   "difference": 2301.939578623261,
+   "ci95_low": 1656.600797556113,
+   "ci95_high": 2947.2783596904083,
+   "welch_p": 4.908943529913305e-11
+  },
+  {
+   "metric": "stock_final",
+   "contrast": "A:G3 minus C:G1",
+   "mean_x": 7637.471366352528,
+   "mean_y": 5307.345706989208,
+   "difference": 2330.1256593633198,
+   "ci95_low": 1695.1226813750927,
+   "ci95_high": 2965.128637351547,
+   "welch_p": 1.8474725136647296e-11
+  },
+  {
+   "metric": "stock_final",
+   "contrast": "A:G1 minus C:G1",
+   "mean_x": 2733.520947918211,
+   "mean_y": 5307.345706989208,
+   "difference": -2573.8247590709975,
+   "ci95_low": -3411.519561392247,
+   "ci95_high": -1736.129956749748,
+   "welch_p": 5.496883732170509e-09
+  },
+  {
+   "metric": "gini_last_record_ex_trader",
+   "contrast": "H:G2 minus A:G2",
+   "mean_x": 0.391884068285532,
+   "mean_y": 0.39382823645047915,
+   "difference": -0.0019441681649471354,
+   "ci95_low": -0.0043981065797320685,
+   "ci95_high": 0.0005097702498377977,
+   "welch_p": 0.1199115966984388
+  },
+  {
+   "metric": "gini_last_record_ex_trader",
+   "contrast": "A:G2 minus A:G3",
+   "mean_x": 0.39382823645047915,
+   "mean_y": 0.38739715994306595,
+   "difference": 0.006431076507413203,
+   "ci95_low": 0.0039107738870722344,
+   "ci95_high": 0.00895137912775417,
+   "welch_p": 9.809479571433163e-07
+  },
+  {
+   "metric": "gini_last_record_ex_trader",
+   "contrast": "H:G2 minus A:G3",
+   "mean_x": 0.391884068285532,
+   "mean_y": 0.38739715994306595,
+   "difference": 0.004486908342466067,
+   "ci95_low": 0.0020099116345769744,
+   "ci95_high": 0.00696390505035516,
+   "welch_p": 0.000434294411254901
+  },
+  {
+   "metric": "gini_last_record_ex_trader",
+   "contrast": "A:G2 minus C:G1",
+   "mean_x": 0.39382823645047915,
+   "mean_y": 0.3325675589452937,
+   "difference": 0.061260677505185435,
+   "ci95_low": 0.055252157934702256,
+   "ci95_high": 0.06726919707566861,
+   "welch_p": 2.016237556429389e-43
+  },
+  {
+   "metric": "gini_last_record_ex_trader",
+   "contrast": "A:G3 minus C:G1",
+   "mean_x": 0.38739715994306595,
+   "mean_y": 0.3325675589452937,
+   "difference": 0.05482960099777223,
+   "ci95_low": 0.04881186268111124,
+   "ci95_high": 0.06084733931443322,
+   "welch_p": 1.596206249963547e-38
+  },
+  {
+   "metric": "gini_last_record_ex_trader",
+   "contrast": "A:G1 minus C:G1",
+   "mean_x": 0.3611846920350851,
+   "mean_y": 0.3325675589452937,
+   "difference": 0.028617133089791358,
+   "ci95_low": 0.01831306929611875,
+   "ci95_high": 0.03892119688346397,
+   "welch_p": 1.254162009495255e-07
+  },
+  {
+   "metric": "gini_final",
+   "contrast": "A:G1 minus C:G1",
+   "mean_x": 0.5647147571432432,
+   "mean_y": 0.5614638254674428,
+   "difference": 0.0032509316758003726,
+   "ci95_low": -0.003205895564371045,
+   "ci95_high": 0.00970775891597179,
+   "welch_p": 0.3220106702121574
+  }
+ ],
+ "group_means": [
+  {
+   "group": "A:G1",
+   "gini_final": 0.5647147571432432,
+   "gini_last_record_ex_trader": 0.3611846920350851,
+   "hdi_final": 0.7688720829753475,
+   "gdp_final": 1.739102086192713,
+   "stock_final": 2733.520947918211
+  },
+  {
+   "group": "A:G2",
+   "gini_final": 0.6013753162116526,
+   "gini_last_record_ex_trader": 0.3938282364504791,
+   "hdi_final": 0.7836061061954233,
+   "gdp_final": 2.4126419788476676,
+   "stock_final": 7609.285285612468
+  },
+  {
+   "group": "A:G3",
+   "gini_final": 0.5969065980251476,
+   "gini_last_record_ex_trader": 0.38739715994306595,
+   "hdi_final": 0.7695026673035014,
+   "gdp_final": 2.8342043074542205,
+   "stock_final": 7637.471366352527
+  },
+  {
+   "group": "C:G1",
+   "gini_final": 0.5614638254674426,
+   "gini_last_record_ex_trader": 0.3325675589452937,
+   "hdi_final": 0.7497975044202079,
+   "gdp_final": 1.7399600788624299,
+   "stock_final": 5307.345706989207
+  },
+  {
+   "group": "D:G2",
+   "gini_final": 0.5929751746193156,
+   "gini_last_record_ex_trader": 0.3812825056482217,
+   "hdi_final": 0.7524934836944455,
+   "gdp_final": 2.0603652370840013,
+   "stock_final": 7594.5530165346545
+  },
+  {
+   "group": "E:G3",
+   "gini_final": 0.5907899524725178,
+   "gini_last_record_ex_trader": 0.37835350301432197,
+   "hdi_final": 0.7532889841889516,
+   "gdp_final": 2.286244071417403,
+   "stock_final": 7644.40096849538
+  },
+  {
+   "group": "F:G2",
+   "gini_final": 0.595262217674255,
+   "gini_last_record_ex_trader": 0.38451098829749797,
+   "hdi_final": 0.7430345048806989,
+   "gdp_final": 1.937419925218914,
+   "stock_final": 7599.043032344959
+  },
+  {
+   "group": "G:G3",
+   "gini_final": 0.5991939729905696,
+   "gini_last_record_ex_trader": 0.3907710733145097,
+   "hdi_final": 0.7381925370402348,
+   "gdp_final": 2.445153572409063,
+   "stock_final": 7613.033736414156
+  },
+  {
+   "group": "H:G2",
+   "gini_final": 0.6000572138139522,
+   "gini_last_record_ex_trader": 0.391884068285532,
+   "hdi_final": 0.776093567807001,
+   "gdp_final": 2.3685265205411765,
+   "stock_final": 7596.480113996012
+  }
+ ],
+ "proportions": [
+  {
+   "group": "A:G1",
+   "outcome": "mtsc_with_burn_in",
+   "count": 70,
+   "runs": 120,
+   "proportion": 0.5833333333333334,
+   "wilson_low": 0.4938803262975904,
+   "wilson_high": 0.6676164792202639
+  },
+  {
+   "group": "A:G1",
+   "outcome": "mtsc_without_burn_in",
+   "count": 70,
+   "runs": 120,
+   "proportion": 0.5833333333333334,
+   "wilson_low": 0.4938803262975904,
+   "wilson_high": 0.6676164792202639
+  },
+  {
+   "group": "A:G1",
+   "outcome": "subsistence_entered",
+   "count": 12,
+   "runs": 120,
+   "proportion": 0.1,
+   "wilson_low": 0.05813359177917161,
+   "wilson_high": 0.16668174173512812
+  },
+  {
+   "group": "A:G1",
+   "outcome": "subsistence_at_last_record",
+   "count": 10,
+   "runs": 120,
+   "proportion": 0.08333333333333333,
+   "wilson_low": 0.04589365016220582,
+   "wilson_high": 0.1466223222485231
+  },
+  {
+   "group": "A:G2",
+   "outcome": "mtsc_with_burn_in",
+   "count": 1,
+   "runs": 120,
+   "proportion": 0.008333333333333333,
+   "wilson_low": 0.00147255571707176,
+   "wilson_high": 0.04569629172758835
+  },
+  {
+   "group": "A:G2",
+   "outcome": "mtsc_without_burn_in",
+   "count": 6,
+   "runs": 120,
+   "proportion": 0.05,
+   "wilson_low": 0.023114364279201043,
+   "wilson_high": 0.10480288592438619
+  },
+  {
+   "group": "A:G2",
+   "outcome": "subsistence_entered",
+   "count": 119,
+   "runs": 120,
+   "proportion": 0.9916666666666667,
+   "wilson_low": 0.9543037082724115,
+   "wilson_high": 0.9985274442829282
+  },
+  {
+   "group": "A:G2",
+   "outcome": "subsistence_at_last_record",
+   "count": 118,
+   "runs": 120,
+   "proportion": 0.9833333333333333,
+   "wilson_low": 0.9412640365282555,
+   "wilson_high": 0.9954174354752988
+  },
+  {
+   "group": "A:G3",
+   "outcome": "mtsc_with_burn_in",
+   "count": 0,
+   "runs": 120,
+   "proportion": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.03101916689287469
+  },
+  {
+   "group": "A:G3",
+   "outcome": "mtsc_without_burn_in",
+   "count": 9,
+   "runs": 120,
+   "proportion": 0.075,
+   "wilson_low": 0.039957115201337684,
+   "wilson_high": 0.1364091766576058
+  },
+  {
+   "group": "A:G3",
+   "outcome": "subsistence_entered",
+   "count": 120,
+   "runs": 120,
+   "proportion": 1.0,
+   "wilson_low": 0.9689808331071251,
+   "wilson_high": 0.9999999999999999
+  },
+  {
+   "group": "A:G3",
+   "outcome": "subsistence_at_last_record",
+   "count": 120,
+   "runs": 120,
+   "proportion": 1.0,
+   "wilson_low": 0.9689808331071251,
+   "wilson_high": 0.9999999999999999
+  },
+  {
+   "group": "C:G1",
+   "outcome": "mtsc_with_burn_in",
+   "count": 32,
+   "runs": 120,
+   "proportion": 0.26666666666666666,
+   "wilson_low": 0.19568454997492324,
+   "wilson_high": 0.35212439457508493
+  },
+  {
+   "group": "C:G1",
+   "outcome": "mtsc_without_burn_in",
+   "count": 38,
+   "runs": 120,
+   "proportion": 0.31666666666666665,
+   "wilson_low": 0.24022834549821193,
+   "wilson_high": 0.4044786823625087
+  },
+  {
+   "group": "C:G1",
+   "outcome": "subsistence_entered",
+   "count": 40,
+   "runs": 120,
+   "proportion": 0.3333333333333333,
+   "wilson_low": 0.2553174044533517,
+   "wilson_high": 0.4216889845109397
+  },
+  {
+   "group": "C:G1",
+   "outcome": "subsistence_at_last_record",
+   "count": 32,
+   "runs": 120,
+   "proportion": 0.26666666666666666,
+   "wilson_low": 0.19568454997492324,
+   "wilson_high": 0.35212439457508493
+  },
+  {
+   "group": "D:G2",
+   "outcome": "mtsc_with_burn_in",
+   "count": 0,
+   "runs": 120,
+   "proportion": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.03101916689287469
+  },
+  {
+   "group": "D:G2",
+   "outcome": "mtsc_without_burn_in",
+   "count": 5,
+   "runs": 120,
+   "proportion": 0.041666666666666664,
+   "wilson_low": 0.01792671676662358,
+   "wilson_high": 0.09384085288517821
+  },
+  {
+   "group": "D:G2",
+   "outcome": "subsistence_entered",
+   "count": 58,
+   "runs": 120,
+   "proportion": 0.48333333333333334,
+   "wilson_low": 0.39583644234571647,
+   "wilson_high": 0.5718641965507126
+  },
+  {
+   "group": "D:G2",
+   "outcome": "subsistence_at_last_record",
+   "count": 50,
+   "runs": 120,
+   "proportion": 0.4166666666666667,
+   "wilson_low": 0.3323835207797361,
+   "wilson_high": 0.5061196737024096
+  },
+  {
+   "group": "E:G3",
+   "outcome": "mtsc_with_burn_in",
+   "count": 0,
+   "runs": 120,
+   "proportion": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.03101916689287469
+  },
+  {
+   "group": "E:G3",
+   "outcome": "mtsc_without_burn_in",
+   "count": 9,
+   "runs": 120,
+   "proportion": 0.075,
+   "wilson_low": 0.039957115201337684,
+   "wilson_high": 0.1364091766576058
+  },
+  {
+   "group": "E:G3",
+   "outcome": "subsistence_entered",
+   "count": 56,
+   "runs": 120,
+   "proportion": 0.4666666666666667,
+   "wilson_low": 0.37982916980208364,
+   "wilson_high": 0.5555721079907746
+  },
+  {
+   "group": "E:G3",
+   "outcome": "subsistence_at_last_record",
+   "count": 44,
+   "runs": 120,
+   "proportion": 0.36666666666666664,
+   "wilson_low": 0.28582935131227477,
+   "wilson_high": 0.45577575985915836
+  },
+  {
+   "group": "F:G2",
+   "outcome": "mtsc_with_burn_in",
+   "count": 1,
+   "runs": 120,
+   "proportion": 0.008333333333333333,
+   "wilson_low": 0.00147255571707176,
+   "wilson_high": 0.04569629172758835
+  },
+  {
+   "group": "F:G2",
+   "outcome": "mtsc_without_burn_in",
+   "count": 5,
+   "runs": 120,
+   "proportion": 0.041666666666666664,
+   "wilson_low": 0.01792671676662358,
+   "wilson_high": 0.09384085288517821
+  },
+  {
+   "group": "F:G2",
+   "outcome": "subsistence_entered",
+   "count": 64,
+   "runs": 120,
+   "proportion": 0.5333333333333333,
+   "wilson_low": 0.44442789200922533,
+   "wilson_high": 0.6201708301979163
+  },
+  {
+   "group": "F:G2",
+   "outcome": "subsistence_at_last_record",
+   "count": 57,
+   "runs": 120,
+   "proportion": 0.475,
+   "wilson_low": 0.3878209107187313,
+   "wilson_high": 0.5637300476259123
+  },
+  {
+   "group": "G:G3",
+   "outcome": "mtsc_with_burn_in",
+   "count": 2,
+   "runs": 120,
+   "proportion": 0.016666666666666666,
+   "wilson_low": 0.004582564524701124,
+   "wilson_high": 0.05873596347174441
+  },
+  {
+   "group": "G:G3",
+   "outcome": "mtsc_without_burn_in",
+   "count": 12,
+   "runs": 120,
+   "proportion": 0.1,
+   "wilson_low": 0.05813359177917161,
+   "wilson_high": 0.16668174173512812
+  },
+  {
+   "group": "G:G3",
+   "outcome": "subsistence_entered",
+   "count": 57,
+   "runs": 120,
+   "proportion": 0.475,
+   "wilson_low": 0.3878209107187313,
+   "wilson_high": 0.5637300476259123
+  },
+  {
+   "group": "G:G3",
+   "outcome": "subsistence_at_last_record",
+   "count": 49,
+   "runs": 120,
+   "proportion": 0.4083333333333333,
+   "wilson_low": 0.32456134485557814,
+   "wilson_high": 0.49779216907478213
+  },
+  {
+   "group": "H:G2",
+   "outcome": "mtsc_with_burn_in",
+   "count": 0,
+   "runs": 120,
+   "proportion": 0.0,
+   "wilson_low": 0.0,
+   "wilson_high": 0.03101916689287469
+  },
+  {
+   "group": "H:G2",
+   "outcome": "mtsc_without_burn_in",
+   "count": 5,
+   "runs": 120,
+   "proportion": 0.041666666666666664,
+   "wilson_low": 0.01792671676662358,
+   "wilson_high": 0.09384085288517821
+  },
+  {
+   "group": "H:G2",
+   "outcome": "subsistence_entered",
+   "count": 120,
+   "runs": 120,
+   "proportion": 1.0,
+   "wilson_low": 0.9689808331071251,
+   "wilson_high": 0.9999999999999999
+  },
+  {
+   "group": "H:G2",
+   "outcome": "subsistence_at_last_record",
+   "count": 117,
+   "runs": 120,
+   "proportion": 0.975,
+   "wilson_low": 0.9290699661552766,
+   "wilson_high": 0.9914618252964924
+  }
+ ],
+ "ph_test_A:G2_vs_C:G1": {
+  "p": 0.014017451427656553,
+  "hazard_ratio": 12.141561681237953
+ },
  "stationarity_exclusions": {
   "A:G1": 62,
   "A:G2": 0,
