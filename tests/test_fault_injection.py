@@ -35,8 +35,8 @@ def test_not_run_checks_are_not_reported_as_catching(tmp_path):
     fi.f_edit_csv_value(w)
     outcome, _, failed, not_run = fi.run_verifier(w, None)
     assert outcome == "FAIL"
-    assert "Manifest matches externally published hash" not in failed
-    assert "Manifest matches externally published hash" in not_run
+    assert "Manifest matches reference hash (producer-recorded)" not in failed
+    assert "Manifest matches reference hash (producer-recorded)" in not_run
 
 
 def test_heldout_mutations_are_reproducible():

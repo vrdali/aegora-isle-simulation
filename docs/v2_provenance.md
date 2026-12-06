@@ -33,7 +33,9 @@ wealth logged every 100 steps.
 ## Known limitations of this record
 
 - The v2 runner applied the post-hoc convergence threshold as its retry rule;
-  7 (A), 8 (B), 3 (C) and 1 (G) runs have a second attempt. Every retained
+  7 (A), 8 (B), 3 (C), 1 (E), 1 (G) and 3 (H) runs, 23 in all, have a second
+  attempt (attempts_summary.csv of each batch; an earlier version of this file
+  omitted E and H). Every retained
   measurement is below the pre-specified 0.01 threshold. Original attempts are
   logged, but their files were overwritten.
 - The collapse flag in each run's JSON sidecar combines stock collapse and

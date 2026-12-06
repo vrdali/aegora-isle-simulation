@@ -124,6 +124,11 @@ def one_run(batch: str, csv: Path) -> dict:
         "hdi_final": float(run.hdi_proxy.dropna().iloc[-1]) if run.hdi_proxy.notna().any() else np.nan,
         "gdp_final": float(run.gdp_equivalent.iloc[-1]),
         "stock_final": float(run.resource_stock.iloc[-1]),
+        "redistribution_events": meta.get("governance_params", {}).get("redistribution_count"),
+        "final_redistribution_rate": meta.get("governance_params", {}).get("current_redist_rate"),
+        "stationarity_gini_shift": (abs(run[run.timestep > last_t - 1000].gini_coefficient.mean()
+                                        - run[(run.timestep > last_t - 2000) & (run.timestep <= last_t - 1000)].gini_coefficient.mean())
+                                    if last_t >= 3000 else np.nan),
         "trader_share_at_zero_final": float((lw_scope[lw_scope.agent_type == "trader"].wealth <= 0.01).mean())
         if (lw_scope.agent_type == "trader").any() else np.nan,
     }
@@ -219,7 +224,7 @@ def main():
     df.to_csv(out / "per_run.csv", index=False)
     N = {}
 
-    # A and B hold the same trajectories (B scores all slots), so B is used only for composition.
+    # B is a separately generated batch scored (and, for G3, observed) over all slots; it is used only for composition.
     groups = [g for g in df.group.unique() if not g.startswith("B:")]
     groups = sorted(groups, key=lambda s: (s.split(":")[0], s.split(":")[1]))
 
@@ -247,7 +252,7 @@ def main():
             rows.append({"group": g, "step": s,
                          "under_observation_without_event": int((t >= s).sum() - ((t == s) & d.ever_in_state.values).sum()),
                          "cumulative_subsistence_events": int((d.ever_in_state & (d.subsistence_first_step <= s)).sum()),
-                         "cumulative_depletion_stops_before_event": int((~d.ever_in_state & d.stopped_early & (d.last_wealth_record <= s)).sum())})
+                         "cumulative_depletion_stops_before_event": int((~d.ever_in_state & d.stopped_early & (d.last_wealth_record < s)).sum())})
     pd.DataFrame(rows).to_csv(out / "subsistence_at_risk.csv", index=False)
 
     # 3. Log-rank against matched G1 (batch C)
@@ -380,6 +385,48 @@ def main():
 
     # 9. Runs excluded from the outcome-stationarity diagnostic (shorter than 3,000 steps)
     N["stationarity_exclusions"] = {g: int((df[df.group == g].run_length < 3000).sum()) for g in groups}
+
+    # 10. Further quantities quoted in the article
+    A = df[df.batch_id == "A"]
+    lev = stats.levene(*[A[A.regime == r].gini_final for r in ("G1", "G2", "G3")])
+    N["levene_final_gini_batch_A"] = {"statistic": float(lev.statistic), "p": float(lev.pvalue)}
+    g3 = A[A.regime == "G3"]
+    N["g3_transfer_A"] = {"redistribution_events_median": float(g3.redistribution_events.median()),
+                          "final_rate_median": float(g3.final_redistribution_rate.median()),
+                          "final_rate_q1": float(g3.final_redistribution_rate.quantile(0.25)),
+                          "final_rate_q3": float(g3.final_redistribution_rate.quantile(0.75))}
+    N["stationarity_gini_shift_A"] = {r: {"runs": int(A[A.regime == r].stationarity_gini_shift.notna().sum()),
+                                           "median": float(A[A.regime == r].stationarity_gini_shift.median()),
+                                           "max": float(A[A.regime == r].stationarity_gini_shift.max())}
+                                       for r in ("G1", "G2", "G3")}
+    # leave-replacement-out: drop runs whose attempts summary shows more than one attempt
+    lro = []
+    for b, code in BATCHES.items():
+        f = Path(a.data_root) / b / "attempts_summary.csv"
+        if not f.exists():
+            continue
+        att = pd.read_csv(f)
+        rep = set(att.loc[att.attempts_used > 1, "run_id"])
+        if not rep:
+            continue
+        d = df[df.batch_id == code]
+        for r, x in d.groupby("regime"):
+            y = x[~x.run_id.isin(rep)]
+            lro.append({"batch": code, "regime": r, "replaced_runs": int(x.run_id.isin(rep).sum()),
+                        "mean_gini_final_all": float(x.gini_final.mean()), "mean_gini_final_without": float(y.gini_final.mean()),
+                        "mtsc_share_change_pp": 100 * float(y.mtsc_with_burn_in.notna().mean() - x.mtsc_with_burn_in.notna().mean()),
+                        "subsistence_last_record_change_pp": 100 * float(y.in_state_at_last_record.mean() - x.in_state_at_last_record.mean())})
+    pd.DataFrame(lro).to_csv(out / "leave_replacement_out.csv", index=False)
+    N["replaced_runs_by_batch"] = {}
+    N["max_policy_loss_variance_by_batch"] = {}
+    for b, code in BATCHES.items():
+        f = Path(a.data_root) / b / "attempts_summary.csv"
+        if f.exists():
+            N["replaced_runs_by_batch"][code] = int((pd.read_csv(f).attempts_used > 1).sum())
+        v = Path(a.data_root) / b / "value_loss_diagnostics.csv"
+        if v.exists():
+            N["max_policy_loss_variance_by_batch"][code] = float(pd.to_numeric(pd.read_csv(v).policy_loss_variance, errors="coerce").max())
+    N["leave_replacement_out"] = lro
 
     (out / "numbers.json").write_text(json.dumps(N, indent=1, default=lambda o: None if o is None or (isinstance(o, float) and math.isnan(o)) else float(o)))
     print(so.to_string(index=False)); print(); print(lr.to_string(index=False)); print()

@@ -264,12 +264,12 @@ def check_integrity(data_dir: Path, manifest_rows, expected_per_cell) -> list[Re
 
 
 def check_anchor(manifest: Path, expected) -> Result:
-    name = "Manifest matches externally published hash"
+    name = "Manifest matches reference hash (producer-recorded)"
     if not expected:
         return Result(name, NOT_RUN, ["no anchor given (use --manifest_sha256 with the hash from the paper/release)"])
     got = sha256_of(manifest)
     return Result(name, PASS if got == expected.lower() else FAIL,
-                  [] if got == expected.lower() else [f"manifest hash {got} != published {expected}"])
+                  [] if got == expected.lower() else [f"manifest hash {got} != reference {expected}"])
 
 
 def main() -> int:
@@ -280,7 +280,7 @@ def main() -> int:
     ap.add_argument("--expected_per_cell", type=int, default=None,
                     help="Pre-specified replications per governance x scenario cell")
     ap.add_argument("--manifest_sha256", default=None,
-                    help="Externally published SHA-256 of the manifest (anchor against rewrites)")
+                    help="Reference SHA-256 of the manifest, recorded by the data producer (anchor against later rewrites)")
     args = ap.parse_args()
 
     data_dir = Path(args.data_dir)

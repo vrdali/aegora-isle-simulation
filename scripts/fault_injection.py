@@ -165,7 +165,7 @@ FAULTS = [
     ("Run dropped silently (files, manifest, summary; roll-up untouched)", f_drop_run_everywhere),
     ("Run dropped silently (roll-up edited to match)", f_drop_run_and_rollup),
     ("CSV value edited, manifest not refreshed", f_edit_csv_value),
-    ("CSV value edited, manifest refreshed (only detectable with published manifest hash)", f_edit_csv_and_manifest),
+    ("CSV value edited, manifest refreshed (only detectable with the reference manifest hash)", f_edit_csv_and_manifest),
     ("Configuration value changed without recording (sidecar edited, manifest refreshed)", f_config_changed_unrecorded),
     ("Replacement seed in sidecar differs from the summary", f_wrong_replacement_seed),
     ("Two runs share a seed", f_seed_collision),
@@ -311,8 +311,16 @@ def main():
                         "not_run_without": "-", "not_run_with": "; ".join(n) or "-"})
         for name, fn in FAULTS:
             results.append(evaluate(name, fn, "known fault"))
-        for m in heldout_mutations(args.heldout_n, args.heldout_seed):
-            held.append(evaluate(f"H{m[0]:03d}", lambda w, m=m: apply_mutation(w, m), "held-out mutation"))
+        # Draw from a seeded pool and keep only mutations whose effect (file, record, field, manifest
+        # handling) has not been drawn before, so that the held-out set has args.heldout_n distinct faults.
+        seen = set()
+        for m in heldout_mutations(args.heldout_n * 5, args.heldout_seed):
+            if len(held) == args.heldout_n:
+                break
+            r = evaluate(f"H{len(held) + 1:03d}", lambda w, m=m: apply_mutation(w, m), "held-out mutation")
+            if r["detail"] in seen:
+                continue
+            seen.add(r["detail"]); held.append(r)
     write_rows(Path(args.out), results)
     write_rows(Path(args.heldout_out), held)
 
