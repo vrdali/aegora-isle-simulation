@@ -1,0 +1,10 @@
+group,mtsc_without_burn_in,mtsc_with_50_step_burn_in,events_in_first_50_steps_only
+A:G1,70,70,0
+A:G2,6,1,5
+A:G3,9,0,9
+C:G1,38,32,6
+D:G2,5,0,5
+E:G3,9,0,9
+F:G2,5,1,4
+G:G3,12,2,10
+H:G2,5,0,5
